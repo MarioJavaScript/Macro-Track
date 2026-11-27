@@ -233,4 +233,67 @@ BEGIN
     ORDER BY fecha;
 END$$
 
+-- =====================================================
+-- RECETA
+-- =====================================================
+
+DROP PROCEDURE IF EXISTS sp_receta_insertar$$
+CREATE PROCEDURE sp_receta_insertar(
+    IN  p_usuario_id INT,
+    IN  p_nombre     VARCHAR(80),
+    OUT p_id         INT)
+BEGIN
+    INSERT INTO receta (usuario_id, nombre)
+    VALUES (p_usuario_id, p_nombre);
+
+    SET p_id = LAST_INSERT_ID();
+END$$
+
+DROP PROCEDURE IF EXISTS sp_receta_agregar_alimento$$
+CREATE PROCEDURE sp_receta_agregar_alimento(
+    IN p_receta_id   INT,
+    IN p_alimento_id INT,
+    IN p_gramos      DECIMAL(6,1))
+BEGIN
+    INSERT INTO receta_alimento (receta_id, alimento_id, gramos)
+    VALUES (p_receta_id, p_alimento_id, p_gramos);
+END$$
+
+DROP PROCEDURE IF EXISTS sp_receta_listar_por_usuario$$
+CREATE PROCEDURE sp_receta_listar_por_usuario(IN p_usuario_id INT)
+BEGIN
+    SELECT id, usuario_id, nombre
+    FROM receta
+    WHERE usuario_id = p_usuario_id
+    ORDER BY nombre;
+END$$
+
+DROP PROCEDURE IF EXISTS sp_receta_buscar_por_id$$
+CREATE PROCEDURE sp_receta_buscar_por_id(IN p_id INT)
+BEGIN
+    SELECT id, usuario_id, nombre
+    FROM receta
+    WHERE id = p_id;
+END$$
+
+DROP PROCEDURE IF EXISTS sp_receta_ingredientes$$
+CREATE PROCEDURE sp_receta_ingredientes(IN p_receta_id INT)
+BEGIN
+    SELECT ra.gramos,
+           a.id AS alimento_id, a.nombre AS alimento_nombre,
+           a.kcal_100g, a.proteina_100g, a.carbohidratos_100g, a.grasas_100g,
+           a.id_externo AS alimento_id_externo, a.activo AS alimento_activo
+    FROM receta_alimento ra
+    JOIN alimento a ON a.id = ra.alimento_id
+    WHERE ra.receta_id = p_receta_id
+    ORDER BY a.nombre;
+END$$
+
+DROP PROCEDURE IF EXISTS sp_receta_eliminar$$
+CREATE PROCEDURE sp_receta_eliminar(IN p_id INT)
+BEGIN
+    -- receta_alimento tiene ON DELETE CASCADE
+    DELETE FROM receta WHERE id = p_id;
+END$$
+
 DELIMITER ;
