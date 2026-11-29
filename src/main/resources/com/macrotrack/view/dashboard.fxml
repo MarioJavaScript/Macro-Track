@@ -97,8 +97,11 @@
     <bottom>
         <VBox alignment="CENTER">
             <padding><Insets top="0" right="16" bottom="16" left="16"/></padding>
-            <Button text="+ Registrar comida" styleClass="boton-primario" maxWidth="728.0"
-                    onAction="#irRegistrarComida"/>
+            <HBox spacing="8" maxWidth="728.0">
+                <Button text="Recetas" styleClass="boton-secundario" onAction="#irRecetas"/>
+                <Button text="+ Registrar comida" styleClass="boton-primario" maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS" onAction="#irRegistrarComida"/>
+            </HBox>
         </VBox>
     </bottom>
 </BorderPane>

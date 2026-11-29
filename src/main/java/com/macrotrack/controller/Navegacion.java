@@ -24,13 +24,14 @@ public final class Navegacion {
     public static final String DASHBOARD = "dashboard.fxml";
     public static final String REGISTRAR_COMIDA = "registrar-comida.fxml";
     public static final String HISTORIAL = "historial.fxml";
+    public static final String RECETAS = "recetas.fxml";
     public static final String ADMIN_ALIMENTOS = "admin-alimentos.fxml";
 
     private static final String CARPETA_VISTAS = "/com/macrotrack/view/";
     private static final String CSS = "/com/macrotrack/css/estilos.css";
     private static final double MIN_ANCHO = 400.0;
     private static final double MIN_ALTO = 620.0;
-    private static final double ANCHO_ADMIN = 780.0;
+    private static final double ANCHO_PANEL_DOBLE = 780.0;
 
     private static Stage ventana;
 
@@ -74,8 +75,9 @@ public final class Navegacion {
                 ventana.centerOnScreen();
             } else {
                 escena.setRoot(raiz);
-                if (ADMIN_ALIMENTOS.equals(fxml) && !ventana.isMaximized() && ventana.getWidth() < ANCHO_ADMIN) {
-                    ventana.setWidth(ANCHO_ADMIN);
+                boolean panelDoble = ADMIN_ALIMENTOS.equals(fxml) || RECETAS.equals(fxml);
+                if (panelDoble && !ventana.isMaximized() && ventana.getWidth() < ANCHO_PANEL_DOBLE) {
+                    ventana.setWidth(ANCHO_PANEL_DOBLE);
                 }
             }
             return loader.getController();
