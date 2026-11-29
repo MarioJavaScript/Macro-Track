@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pantalla de recetas guardadas / comidas frecuentes -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.macrotrack.controller.RecetasController"
+            prefWidth="780.0" prefHeight="640.0">
+
+    <top>
+        <HBox styleClass="encabezado" alignment="CENTER_LEFT" spacing="10">
+            <Button text="←" styleClass="boton-encabezado" onAction="#volver"/>
+            <VBox>
+                <Label styleClass="titulo" text="Recetas guardadas"/>
+                <Label styleClass="subtitulo" text="Guarda tus comidas frecuentes y regístralas en un clic"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <!-- Izquierda: lista de recetas del usuario y registro rápido -->
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="12" right="8" bottom="16" left="16"/></padding>
+
+            <Label text="Mis recetas" styleClass="tarjeta-titulo"/>
+            <ListView fx:id="lstRecetas" prefHeight="180" VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="tarjeta" spacing="8">
+                <Label fx:id="lblDetalleTitulo" styleClass="tarjeta-titulo" text="Selecciona una receta"/>
+                <Label fx:id="lblDetalleMacros" styleClass="texto-suave" text="Elige una de la lista para ver sus ingredientes"/>
+                <ListView fx:id="lstDetalleIngredientes" prefHeight="110"/>
+
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="105.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo de comida" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Fecha" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrar" text="Registrar en el día" styleClass="boton-primario"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#registrarReceta"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" styleClass="boton-peligro"
+                            onAction="#eliminarReceta"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Derecha: formulario para crear una receta nueva -->
+    <right>
+        <VBox spacing="10" prefWidth="340">
+            <padding><Insets top="12" right="16" bottom="16" left="8"/></padding>
+
+            <VBox styleClass="tarjeta" spacing="8" VBox.vgrow="ALWAYS">
+                <Label text="Nueva receta" styleClass="tarjeta-titulo"/>
+
+                <TextField fx:id="txtNombreReceta" promptText="Nombre (ej. Licuado proteico)"/>
+                <TextField fx:id="txtBuscarAlimento" promptText="Buscar alimento para agregar..."/>
+                <ListView fx:id="lstCatalogo" prefHeight="115"/>
+
+                <HBox spacing="8">
+                    <TextField fx:id="txtGramos" promptText="Gramos (ej. 100)" HBox.hgrow="ALWAYS"
+                               onAction="#agregarIngrediente"/>
+                    <Button text="+ Agregar" styleClass="boton-secundario" onAction="#agregarIngrediente"/>
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Ingredientes agregados" styleClass="texto-suave" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button fx:id="btnQuitarIngrediente" text="Quitar" styleClass="boton-secundario"
+                            onAction="#quitarIngrediente"/>
+                </HBox>
+                <ListView fx:id="lstNuevosIngredientes" prefHeight="115" VBox.vgrow="ALWAYS"/>
+
+                <Label fx:id="lblTotalNueva" styleClass="texto-suave" wrapText="true"
+                       text="Total: 0 kcal | P 0 g | C 0 g | G 0 g"/>
+            </VBox>
+
+            <HBox spacing="8">
+                <Button text="Limpiar" styleClass="boton-secundario" onAction="#limpiarFormulario"/>
+                <Button fx:id="btnGuardarReceta" text="Guardar receta" styleClass="boton-primario"
+                        maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#guardarReceta"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

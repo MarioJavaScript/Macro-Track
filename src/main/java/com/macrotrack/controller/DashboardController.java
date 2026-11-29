@@ -288,6 +288,14 @@ public class DashboardController {
     }
 
     @FXML
+    private void irRecetas() {
+        RecetasController c = Navegacion.ir(Navegacion.RECETAS);
+        if (c != null) {
+            c.setFecha(dpFecha.getValue());
+        }
+    }
+
+    @FXML
     private void irHistorial() {
         Navegacion.ir(Navegacion.HISTORIAL);
     }
